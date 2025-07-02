@@ -1,34 +1,35 @@
 // Show Modal 
 export function showModal(buttonID, modalID) {
-  document.getElementById(buttonID).addEventListener("click", () => {
-    document.getElementById(modalID).classList.add("show-modal")
-  })
+  if (document.getElementById(buttonID)){
+    document.getElementById(buttonID).addEventListener("click", () => {
+      document.getElementById(modalID).classList.add("show-modal")
+    })
+  }
 }
 // Close Modal 
 export function closeModal(buttonID, modalID) {
-  document.getElementById(buttonID).addEventListener("click", () => {
-    document.getElementById(modalID).classList.remove("show-modal")
+  if(document.getElementById(buttonID)){
+    document.getElementById(buttonID).addEventListener("click", () => {
+      document.getElementById(modalID).classList.remove("show-modal")
+    })
+  }
+}
+
+// show button post modal 
+export function postBtnModal(classbtn, modalId) {
+  let edit = document.querySelectorAll(classbtn)
+  if(edit) edit.forEach((e) => {
+    e.addEventListener("click", () => {
+      if(document.getElementById(modalId)) document.getElementById(modalId).classList.add("show-modal")
+    })
   })
 }
 
-// Remember [ create function => Window On Click (Close Modal)]
+// On submit close modal
+export function onsubmitCloseModal() {
+  document.querySelectorAll(".focus-modal").forEach((e) => {
+    e.classList.remove("show-modal")
+  })
+}
 
-
-
-// Old Code
-
-// // Open modal 
-// export function openModal(modal) {
-//   document.getElementById(modal).addEventListener("click", () => {
-//     document.getElementById(`${modal}-modal`).style.display = "block"
-//     document.getElementById(`focus-modal-${modal}`).style.display = "block"
-//   })
-// }
-// // Close Modal
-// export function closeModal(btn, modal) {
-//   document.getElementById(`${btn}-${modal}`).addEventListener("click", () => {
-//     document.getElementById(`${modal}-modal`).style.display = "none"
-//     document.getElementById(`focus-modal-${modal}`).style.display = "none"
-//   })
-// }
 

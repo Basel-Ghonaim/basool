@@ -1,10 +1,18 @@
-import { createPostRequest } from "./api.js";
+import { createPostRequest } from "./api/post.js";
+import { onsubmitCloseModal } from "./modal.js";
 
 export function createPost() {
   let createButton = document.getElementById("create-btn");
-  createButton.addEventListener("click", async () => {
-    await createPostRequest()
-    console.log("done")
-  })
+  if (createButton) {
+    createButton.addEventListener("click", () => {
+      // Close modal on submit 
+      onsubmitCloseModal()
+      // Create the post request 
+      createPostRequest()
+
+    })
+  }
 }
+
+
 

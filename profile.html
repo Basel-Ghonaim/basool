@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="CSS/master.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Library -->
+</head>
+<body>
+  <main id="main">
+    <!-- Global header section -->
+    <section class="header-section">
+      <div class="container">
+        <nav class="nav">
+          <div class="navbar">
+            <!-- logo -->
+            <div class="logo">
+              <h1 class="logo-content">BASOOL</h1>
+            </div>
+            <!-- menu -->
+            <ul class="menu">
+              <li class="list "><a href="index.html">Home</a></li>
+              <li class="list active"><a href="profile.html">Profile</a></li>
+            </ul>
+          </div>
+          <!-- links -->
+          <div class="login-links">
+            <button id="login" class="login">Login</button>
+            <button id="register" class="register">Register</button>
+          </div>
+          <div class="login-success">
+            <div class="profile">
+              <img src="" alt="n" class="img-profile" id="profile-photo"> 
+              <h2 class="username-profile" id="username"></h2>
+            </div>
+            <button class="logout-btn" id="logout-btn"><span>x</span> Log Out</button>
+          </div>
+        </nav>
+      </div>
+    </section>
+    <!-- Header Section -->
+    <header class="header-section" id="header-profile">
+      <div class="container">
+        <div class="profile-card">
+          <!-- Profile Content -->
+          <div class="profile-content">
+            <!-- Profile Photo -->
+            <div class="img-profile">
+              <img id="profile-img" src="" alt="" width="200px" height="200px">
+            </div>
+            <!-- personal data -->
+            <div class="personal-data">
+              <h4 class="name" id="profile-name"></h4>
+              <h4 class="username" id="profile-username"></h4>
+              <h4 class="email" id="profile-email"></h4>
+            </div>
+          </div>
+          <!-- Count -->
+          <div class="counts">
+            <h4 class="post-count">
+              <span class="count" id="post-count"></span>
+              Posts
+            </h4>
+            <h4 class="comment-count">
+              <span class="count" id="comment-count"></span>
+              Comments
+            </h4>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Post Section -->
+    <section class="posts-section" id="posts-profile">
+      <div class="container">
+        <div class="title-post-section">
+          <h1 id="title-post"></h1>
+        </div>
+        <div class="posts" id="profile-post">
+          <!-- post -->
+          <!--<div class="edit-post">
+            <button id="edit" class="edit">edit</button>
+            <button id="delete" class="delete">delete</button>
+          </div>-->
+          <!-- Comments Area  -->
+          <!-- comment -->
+        </div>
+      </div>
+      <!-- People Comments [Test Comment]-->
+    </section>
+    <div class="back-home">
+      <a href="index.html">Back to home</a>
+    </div>
+    <div class="profile-on-logout" id="profile-on-logout">
+      <h2 class="login-disc">your dont login. do you have account ??!
+        <a href="" class="login-link" id="login-profile">login</a>
+        or
+        <a href="" class="register-link" id="register-profile">register</a>
+      </h2>
+    </div>
+  </main>
+
+  <!--  Start Modal -->
+  <main class="modal">      
+    <!-- Login Modal -->
+    <div class="focus-modal" id="focus-modal-login">
+      <div class="login-modal" id="login-modal">
+        <div id="exit-login" class="exit">x</div>
+        <h1 class="title-login">Login</h1>
+        <div class="input-login">
+          <input id="email-login" type="text" title="Add Username Or Email" placeholder="Email or Username" value="baselghonaim">
+          <input id="password-login" type="password" title="Add Password" placeholder="passsword" value="basel1234">
+        </div>
+        <div class="btn-login" >
+          <button class="close-btn" id="close-login">close</button>
+          <button class="login-btn">login</button>
+        </div>
+      </div>
+    </div>
+    <!-- Register Modal -->
+    <div class="focus-modal" id="focus-modal-register">
+        <div class="login-modal" id="register-modal">
+          <!--register and [x] => close-->
+          <div id="exit-register" class="exit">x</div>
+          <h1 class="title-login">Register</h1>
+          <!--register input -->
+          <div class="input-login">
+            <!--add profile image-->
+            <div class="choose-image">
+              <p>Choose Image</p>
+              <div class="">
+                <input type="file" id="choose-image-register" title="Choose Profile Photo" accept="image/*">
+              </div>
+            </div>
+            <!--name-->
+            <input id="name-register" type="text" title="Add Name" placeholder="Your Name">
+            <!--username -->
+            <input id="username-register" type="text" title="Add Username" placeholder="Username">
+            <input id="email-register" type="text" title="Add Email" placeholder="Email">
+            <!--password -->
+            <input id="password-register" type="password" title="Add Password" placeholder="passsword">
+          </div>
+          <!--register button -->
+          <div class="btn-login">
+            <button class="close-btn" id="close-register">close</button>
+            <button class="login-btn" id="regBtn">register</button>
+          </div>
+        </div>
+    </div>
+    <!-- edit post modal -->
+    <div class="focus-modal" id="focus-modal-edit">
+      <div class="login-modal" id="edit-modal">
+        <div id="exit-edit" class="exit">x</div>
+        <h1 class="title-login">Create Post</h1>
+        <div class="input-login" id="input-edit">
+          <input id="title-edit" type="text" title="Add Username Or Email" placeholder="Title: ">
+          <textarea name="" id="content-edit" placeholder="Add Content Post"></textarea>
+          <div class="choose-image">
+            <p>Choose Image</p>
+            <div class="">
+              <input type="file" name="" id="img-edit-post" title="Choose Profile Photo" accept="image/*">
+            </div>
+          </div>
+        </div>
+        <div class="btn-login" >
+          <button class="close-btn" id="close-edit">close</button>
+          <button class="login-btn" id="edit-btn">edit</button>
+        </div>
+      </div>
+    </div>
+    <!-- delete post modal -->
+    <div class="focus-modal" id="focus-modal-delete">
+      <div class="login-modal" id="create-modal">
+        <div id="exit-delete" class="exit">x</div>
+        <h1 class="title-login">delete Post</h1>
+        <div class="body-delete">
+          <p>Do you want delete post?</p>
+        </div>
+        <div class="btn-login" >
+          <button class="close-btn" id="close-delete">close</button>
+          <button class="login-btn" id="delete-btn">delete</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- End Modal -->
+
+  <!-- Alert -->
+  <div class="alert-login" id="alert-message">
+    <span class="close-alert">x</span>
+    <span class="text-alert"></span>
+  </div>
+  <!-- JS SRC -->
+  <script src="node_modules/axios/dist/axios.min.js"></script>
+  <script type="module" src="JS/main.js" defer></script>
+</body>
+</html>

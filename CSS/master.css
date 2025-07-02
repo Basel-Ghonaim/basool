@@ -25,6 +25,14 @@ body {
 .flex { display: flex !important; }
 .block { display: block !important; }
 
+/* On Show Modal */
+.show-modal { display: block !important; }
+.show-modal .login-modal { display: block !important; }
+
+/* On Show Comment */
+.show { display: block !important; }
+.close { display: none !important; }
+
 
 /* Header Section Style */
 
@@ -79,6 +87,7 @@ body {
 .header-section .nav .navbar .menu .list a {
   color: #525252;
   text-decoration: none;
+  font-weight: 700;
 }
 
 .header-section .nav .login-links {
@@ -164,23 +173,60 @@ body {
   justify-content: center;
 }
 
-.posts-section .posts .post {
-  background-color: #fff;
+.posts-section .posts {
   margin: 0 10px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   border-radius: 5px;
-  margin-top: 3rem;
+  margin-bottom: 3rem;
 }
 
+.posts-section .posts .post {
+  margin-top: 3rem;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+
 .posts-section .posts .post .header-post {
+  position: relative;
   display: flex;
   align-items: center;
   padding: 15px;
   background-color: #00800017;
   border-bottom: solid 1px var(--color);
   border-radius: 5px 5px 0 0;
-
+  
 }
+/* Edit and Delete post */
+.posts-section .posts .post .header-post .edit-post {
+  position: absolute;
+  right: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.posts-section .posts .post .header-post .edit-post button {
+  color: var(--color);
+  background-color: transparent;
+  border: 1px solid var(--color);
+  padding: 8px;
+  border-radius: 5px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.posts-section .posts .post .header-post .edit-post button:last-child {
+  margin-left: 10px;
+  border-color: red;
+  color: red;
+}
+.posts-section .posts .post .header-post .edit-post .delete:hover {
+  background-color: red;
+}
+.posts-section .posts .post .header-post .edit-post button:hover {
+  color: #fff;
+  background-color: var(--color);
+}
+
 .posts-section .posts .post .header-post .user-img {
   width: 40px;
   height: 40px;
@@ -191,12 +237,19 @@ body {
 
 .posts-section .posts .post .header-post .user-name {
   font-size: 18px;
+  color: #000;
+  text-decoration: none;
+  font-weight: bold;
 }
 
 .posts-section .posts .post .body-post {
   padding: 15px;
   border-radius: 0 0 5px 5px;
+}
 
+.posts-section .posts .post .body-post a {
+  color: #000;
+  text-decoration: none;
 }
 
 .posts-section .posts .post .body-post .img-post img {
@@ -217,12 +270,28 @@ body {
   margin-bottom: 5px;
 }
 
+.posts-section .posts .post .body-post .comment-post .comment-btn {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 700;
+  color: #6a6666;
+}
+
+.posts-section .posts .post .body-post .comment-post #close-comment {
+  display: none;
+}
+
+.posts-section .posts .post .body-post .comment-post .comment-btn:hover {
+  color: #000;
+}
+
   /*
 Start
 => [Modal Styles] <=
   */
-
-  #focus-modal-login ,
+#focus-modal-edit,
+#focus-modal-delete,
+#focus-modal-login ,
 #focus-modal-register,
 #focus-modal-create {
   position: fixed;
@@ -234,7 +303,8 @@ Start
   width: 100%;
   display: none;
 }
-
+#focus-modal-edit .login-modal,
+#focus-modal-delete .login-modal,
 #focus-modal-login .login-modal,
 #focus-modal-register .login-modal,
 #focus-modal-create .login-modal {
@@ -348,20 +418,10 @@ Start
   outline: none;
 }
 
-/* On Show Modal */
-.show-modal {
-  display: block !important;
-}
-
-.show-modal .login-modal {
-  display: block !important;
-}
 
 /* Alert Styles */
 
-
 .alert-login {
-  /* visibility: hidden; */
   padding: 10px;
   position: relative;
   position: fixed;
@@ -415,5 +475,267 @@ Start
 .create:hover {
   color: #fff;
   background-color: var(--color);
-  
+}
+
+
+/* Post File Styles */
+.comment-area {
+  /* display: none; */
+}
+.comment-item {
+  padding: 15px;
+  background-color: #e7eff1;
+}
+.comment-item .comment-box:not(:last-child) {
+  margin-bottom: 15px;
+}
+
+.comment-item .comment-box .profile-comment {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.comment-item .comment-box .profile-comment img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: solid 1px var(--colorLocal);
+  margin-right: 8px;
+}
+
+.comment-item .comment-box .content-comment {
+  font-size: 15px;
+  background-color: var(--color);
+  color: #fff;
+  font-weight: 600;
+  width: max-content;
+  padding: 10px;
+  border-radius: 20px;
+}
+
+.add-comment {
+  position: relative;
+}
+
+.add-comment input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--color);
+  border-radius: 0 0 5px 5px;
+  color: var(--color);
+}
+
+.add-comment input::placeholder {
+  color: var(--color);
+}
+
+.add-comment input:focus {
+  outline: none;
+}
+.add-comment button {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  bottom: 1px;
+  padding: 0 15px;
+  cursor: pointer;
+  background-color: var(--color);
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-bottom-right-radius: 4px;
+}
+
+.add-comment button:hover {
+  color: var(--color);
+  background-color: #fff;
+  border-left: 1px Solid var(--color);
+}
+.posts-section .posts .post .comment-count {
+  padding: 15px 0 0;
+  border-top: solid 1px var(--colorLocal);
+
+}
+
+.posts-section .posts .post .comment-count .comments {
+  cursor: pointer;
+  font-weight: 700;
+  transition: var(--trans);
+}
+
+.posts-section .posts .post .comment-count .comments:hover {
+  color: var(--color);
+}
+
+
+/* Profile Page */
+
+.profile-card {
+  padding: 25px 15px;
+  margin: 3rem 0;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+}
+
+.profile-card .profile-content {
+  display: flex;
+  align-items: center;
+}
+
+.profile-card .profile-content .img-profile img{
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: solid 2px var(--color);
+  padding: 2px;
+}
+
+.profile-card .profile-content .personal-data {
+  margin-left: 20px;
+}
+
+.profile-card .profile-content .personal-data h4 {
+  font-size: 22px;
+
+}
+
+.profile-card .profile-content .personal-data h4:not(:last-child){
+  margin-bottom: 25px;
+}
+.profile-card .counts h4 {
+  color: var(--colorLocal);
+  font-size: 20px;
+}
+.profile-card .counts h4 span {
+  font-size: 70px;
+  font-weight: 200;
+  color: var(--color);
+}
+
+.posts-section .title-post-section {  
+  margin-bottom: 1.2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.posts-section .title-post-section h1 {
+  color: #fff;
+  font-size: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: max-content;
+  background-color: var(--color);
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.profile-on-logout {
+  /* display: none; */
+  display: none;
+  justify-content: center;
+}
+
+.profile-on-logout .disc {
+
+  margin-bottom: 10px;
+
+}
+.profile-on-logout .login-disc a {
+
+  font-size: 17px;
+}
+
+.back-home {
+  position: fixed;
+  top: 40px;
+  left: 40px;
+  cursor: pointer;
+  transition: var(--trans);
+}
+
+.back-home a {
+  text-decoration: none;
+  font-weight: 700;
+  padding: 10px;
+  background-color: var(--color);
+  border: solid 1px var(--color);
+  border-radius: 5px;
+  color: #fff;
+}
+
+.back-home a:hover {
+  background-color: #fff;
+  color: var(--color);
+}
+
+
+
+/*profile Edit and delete btn */
+
+.edit-post {
+  display: flex;
+  align-items: center;
+}
+
+.edit-post button {
+  color: var(--color);
+  background-color: transparent;
+  border: 1px solid var(--color);
+  padding: 8px;
+  border-radius: 5px;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.edit-post button:last-child {
+  margin-left: 10px;
+}
+
+.edit-post button:hover {
+  color: #fff;
+  background-color: var(--color);
+}
+
+
+
+/*  tester */
+#focus-modal-delete .title-login{
+  color: red;
+}
+#focus-modal-delete .login-btn {
+  background-color: red;
+  border-color: red;
+}
+
+#focus-modal-delete .login-btn:hover {
+  color: red;
+  background-color: #fff;
+}
+
+#focus-modal-delete .close-btn {
+  color: red;
+
+}
+
+#focus-modal-delete .close-btn:hover {
+  color: #000;
+}
+
+.body-delete {
+  padding-top: 40px;
+  padding-bottom: 20px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+
+
+
+/* No Comments Style  */
+.no-comments {
+  display: none;
 }

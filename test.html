@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="CSS/master.css">
+</head>
+<body>
+  <!-- Test posts styling -->
+    <section class="posts-section" id="posts-profile">
+      <div class="container">
+        <div class="title-post-section">
+          <h1 id="title-post"></h1>
+        </div>
+        <div class="posts" id="profile-post">
+          <!-- post -->
+          <div class="post" id="id${post.id}">
+            <div class="header-post" id="id${post.author.id}">
+              <img class="user-img" src="${post.author.profile_image}" alt="Not Found">
+              <a href="profile.html?id=${post.author.id}" class="user-name">${post.author.username}</a>
+              <div class="edit-post">
+                <button id="edit" class="edit">edit</button>
+                <button id="delete" class="delete">delete</button>
+              </div>
+            </div>
+            <div class="body-post">
+              <a href="post.html?id=${post.id}" title="Do you want show the post ?" class="img-post">
+                <img src="sadsa.png" alt="Not Found">
+                <p>${post.created_at}</p>
+              </a>
+              <div class="content-post">
+                <h1 class="title-post">${post.title}</h1>
+                <p class="disc-post">${post.body}</p>
+              </div>
+              <div class="comment-post">
+                <div class="comment-post">
+                  <span class="icons"></span>
+                  <span>${post.comments_count} Comments</span>
+                  <span>${(post.tags)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+          
+  <!--  Start Modal -->
+  <main class="modal">
+    <!-- Create Post Modal -->
+
+  </main>
+          <!-- Comments Area  -->
+          <!-- comment -->
+        </div>
+      </div>
+    </section>
+  <!--<script type="module" src="JS/main.js" defer></script>-->
+
+</body>
+</html>

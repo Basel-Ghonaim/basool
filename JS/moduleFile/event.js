@@ -6,7 +6,7 @@ const createBtn = document.getElementById("create")
 
 export function updateUiOnLogin(modals) {
   // close Modal
-  document.getElementById(modals).classList.remove("show-modal");
+  if (document.getElementById(modals)) document.getElementById(modals).classList.remove("show-modal");
   // show logout button and hide button [register, login]
   if (loginLinks) loginLinks.style.display = "none";
   if(loginSuccess) loginSuccess.style.display = "flex";
@@ -20,12 +20,18 @@ export function updateUiOnLogin(modals) {
     }
   }
   // Show Create Post 
-  createBtn.style.display = "block"
+  if(createBtn) createBtn.style.display = "block"
 }
 
 export function updateUiOnLogout() {
   // show [logout , register] button and hide logout and create post button
   if (loginLinks) loginLinks.style.display = "flex";
   if(loginSuccess) loginSuccess.style.display = "none";
-  createBtn.style.display = "none"
+  if(createBtn) createBtn.style.display = "none"
 }
+
+// Update ui on create post 
+export function updateUiOnCreatePost() {
+  
+}
+// Show And Close Comment
